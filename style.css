@@ -1,0 +1,850 @@
+/* PENGATURAN DASAR & WARNA MONOKROM */
+:root {
+    --bg-color: #fcf4e7; /* Krem Vanilla yang lembut dan hangat */
+    --bg-alt: #ece0d1; /* Susu Cokelat / Mocca muda untuk selingan */
+    --text-main: #5c4132; /* Cokelat Kopi pekat (agar teks tetap terbaca jelas) */
+    --card-bg: #ffffff; /* Putih bersih agar elemen/foto tetap menonjol */
+    --shadow: 0 8px 15px rgba(92, 65, 50, 0.1); /* Bayangan kecokelatan yang *soft* */
+    --border-color: #dcbfa6; /* Cokelat Karamel pucat untuk garis batas */
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+h1, h2, h3 {
+    color: var(--text-main);
+}
+
+/* EFEK HUJAN EMOJI FULL PAGE */
+        .heart-bg {
+            position: fixed;
+            top: -10vh; /* Mulai dari luar layar atas */
+            z-index: 9999; /* Biar hujannya ada di paling depan */
+            pointer-events: none; /* PENTING: Agar emoji tidak menghalangi saat tombol diklik */
+            user-select: none;
+            opacity: 0.8; /* Sedikit transparan agar teks tetap terbaca */
+            animation: fall linear forwards;
+        }
+
+        /* Animasi jatuh dari atas ke bawah layar sambil berputar */
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+/* HERO SECTION */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative; /* Penting untuk posisi scroll indicator */
+        }
+
+        /* Membuat kotak kartu yang lucu */
+        .hero-content {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 40px;
+            box-shadow: var(--shadow);
+            border: 3px dashed var(--border-color); /* Garis putus-putus cokelat karamel */
+            text-align: center;
+            animation: fadeInCard 1.5s ease-out;
+            max-width: 90%;
+            width: 450px;
+        }
+
+        /* Bingkai foto bulat */
+        .hero-image-frame {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            padding: 8px;
+            background: var(--bg-alt); /* Mocca muda */
+            border: 3px solid var(--text-main);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .hero-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.4s ease;
+        }
+
+        .hero-image-frame:hover img {
+            transform: scale(1.1); /* Fotonya sedikit membesar kalau disentuh */
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            background: var(--bg-color); /* Krem Vanilla */
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+/* BAGIAN LEDEKAN UMUR */
+        #ledek-umur {
+            padding: 50px 20px;
+            background-color: var(--bg-alt); /* Pakai warna mocca muda buat selingan */
+            text-align: center;
+        }
+
+        .ledek-card {
+            background: var(--card-bg);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 25px 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--text-main);
+            transform: rotate(-3deg); /* Sengaja dibikin miring biar konyol */
+        }
+
+        .ledek-badge {
+            display: inline-block;
+            background-color: var(--border-color); /* Cokelat Karamel */
+            color: var(--text-main);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            transform: translateY(-40px); /* Bikin stikernya seolah nempel di garis atas */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 2px solid var(--card-bg);
+        }
+
+        .ledek-card p {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-top: -15px; /* Menyesuaikan jarak karena badge-nya naik */
+        }
+        
+        /* INDIKATOR SCROLL (Naik Turun) */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-main);
+            font-weight: bold;
+            font-size: 1.1rem;
+            animation: bounce 2s infinite; /* Animasi berulang */
+        }
+
+        .arrow-down {
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+
+        /* Animasi Muncul Halus */
+        @keyframes fadeInCard {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animasi Loncat untuk Scroll */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    animation: bounceIn 1.5s ease-out;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    background: var(--card-bg);
+    padding: 10px 20px;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); opacity: 1; }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+/* BAGIAN KATA-KATA MANIS */
+#pesan {
+    padding: 60px 20px;
+    background-color: var(--bg-alt);
+}
+
+.typewriter-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    min-height: 100px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    border: 2px dashed #adb5bd; /* Dashed border abu-abu */
+}
+
+/* GALERI FOTO (Gaya Polaroid) */
+#galeri {
+    padding: 60px 20px;
+}
+
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.polaroid {
+    background: var(--card-bg);
+    padding: 15px 15px 40px 15px;
+    box-shadow: var(--shadow);
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+    width: 200px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.polaroid:nth-child(odd) { transform: rotate(-3deg); }
+.polaroid:nth-child(even) { transform: rotate(3deg); }
+
+.polaroid:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 10;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 3px;
+    /* Opsional: Ubah foto menjadi hitam putih, hapus baris di bawah jika ingin foto tetap berwarna */
+    filter: grayscale(80%); 
+    transition: filter 0.3s ease;
+}
+
+.polaroid:hover img {
+    filter: grayscale(0%); /* Foto kembali berwarna saat di-hover */
+}
+
+.polaroid-text {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+    margin-top: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* JADWAL ACARA */
+/* KARTU UNDANGAN KENCAN */
+        #jadwal {
+            padding: 60px 20px;
+            background-color: var(--bg-alt); /* Latar belakang mocca muda */
+            padding-bottom: 100px;
+        }
+
+        .invitation-card {
+            background: var(--card-bg);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 4px double var(--border-color); /* Garis ganda gaya kartu undangan klasik */
+            text-align: center;
+        }
+
+        .invitation-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-family: 'Kalam', cursive, sans-serif; /* Opsional: jika ingin terlihat seperti tulisan tangan */
+        }
+
+        .invitation-intro {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: var(--text-main);
+        }
+
+        .invitation-details {
+            background-color: var(--bg-color); /* Warna krem */
+            padding: 20px;
+            border-radius: 15px;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-item strong {
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .detail-item span {
+            color: #666; /* Warna font sedikit lebih redup agar kontras */
+            padding-left: 25px; /* Memberi jarak agar sejajar dengan ikon */
+        }
+
+        .invitation-outro {
+            font-weight: bold;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            border-top: 1px dashed var(--border-color);
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+
+.timeline {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.event {
+    background: var(--card-bg);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s;
+    border: 1px solid var(--border-color);
+}
+
+.event:hover {
+    transform: translateY(-5px);
+}
+
+.event-time {
+    background: var(--text-main);
+    color: var(--card-bg); /* Teks putih di background hitam */
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.event-desc {
+    font-size: 1.1rem;
+    text-align: left;
+}
+
+/* CSS UNTUK INTRO OVERLAY */
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffe6ea;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Pastikan di atas segalanya */
+    transition: opacity 1s ease;
+}
+
+.intro-card {
+    background: var(--card-bg); /* Menggunakan variabel warna putih bersih */
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: var(--shadow); /* Menggunakan bayangan kecokelatan yang soft */
+    max-width: 80%;
+    text-align: center;
+    border: 3px solid var(--border-color); /* Berubah menjadi garis batas warna Cokelat Karamel pucat */
+}
+
+#intro-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-main); /* Berubah menjadi warna Cokelat Kopi pekat */
+    margin-bottom: 20px;
+    min-height: 60px;
+}
+
+.intro-btn {
+    background-color: var(--text-main); /* Berubah menjadi warna Cokelat Kopi pekat */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: transform 0.2s;
+    box-shadow: var(--shadow); /* Tambahan sedikit bayangan agar tombol lebih hidup */
+}
+
+.intro-btn:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* DESAIN INPUT TANGGAL */
+        .date-input {
+            padding: 10px 15px;
+            border: 2px solid var(--border-color); /* Cokelat karamel */
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            background: var(--bg-color); /* Krem */
+            outline: none;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .date-input:focus {
+            border-color: var(--text-main); /* Cokelat tua saat diklik */
+        }
+
+        /* BAGIAN FOTO KONYOL */
+        #konyol {
+            padding: 80px 20px;
+            background-color: var(--bg-color);
+            padding-bottom: 120px;
+            text-align: center;
+        }
+
+        .silly-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--border-color);
+            transform: rotate(2deg); /* Sedikit miring agar terlihat santai */
+        }
+
+        .silly-frame {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 8px solid var(--bg-alt); /* Frame tebal warna mocca */
+            background-color: #eee;
+        }
+
+        .silly-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #konyol p {
+            color: var(--text-main);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* BAGIAN PERMINTAAN MAAF */
+        #permintaan-maaf {
+            padding: 60px 20px;
+            background-color: var(--bg-alt); /* Warna mocca / susu cokelat */
+            text-align: center;
+        }
+
+        .maaf-card {
+            background: var(--card-bg);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--text-main);
+            min-height: 200px;
+        }
+
+        .maaf-card p {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .maaf-tanya {
+            font-weight: bold;
+            font-size: 1.2rem !important;
+            margin-top: 20px;
+        }
+
+        .maaf-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative; /* Penting agar tombol bisa lompat-lompat */
+        }
+
+        .maaf-buttons button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s; /* Hanya transisi normal */
+        }
+
+        #btn-maaf {
+            background-color: var(--border-color); /* Cokelat karamel */
+            color: var(--text-main);
+            z-index: 2;
+        }
+
+        #btn-maaf:hover {
+            transform: scale(1.1);
+        }
+
+        #btn-gamau {
+            background-color: #d1495b; /* Warna merah agak kalem */
+            color: white;
+            z-index: 1;
+            /* Efek transisi dihapus saat kabur agar lebih cepat dan kaget */
+        }
+
+        /* BAGIAN PERTANYAAN MAUT */
+        #pertanyaan-maut {
+            padding: 60px 20px;
+            background-color: var(--bg-color); /* Krem */
+            text-align: center;
+            overflow: hidden; /* Mencegah tombol raksasa merusak layout ke samping */
+        }
+
+        .maut-card {
+            background: var(--bg-alt); /* Mocca muda */
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--text-main); /* Garis batas warna cokelat kopi tegas */
+            position: relative;
+            z-index: 10;
+        }
+
+        .maut-card p {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+       .maut-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Jarak antara tombol Sayang dan Gak */
+            min-height: 80px; 
+            align-items: center;
+            position: relative;
+        }
+
+        .maut-buttons button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.1s; /* Transisi sangat cepat biar kaget */
+        }
+
+        #btn-sayang {
+            background-color: var(--text-main); /* Menggunakan warna Cokelat Kopi pekat */
+            color: white;
+            z-index: 50; 
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #btn-gak {
+            background-color: #666;
+            color: white;
+            position: relative; /* Kuncinya di sini: ubah jadi relative agar sejajar */
+            z-index: 51;
+        }
+
+        /* BAGIAN PENUTUP */
+        #penutup {
+            padding: 60px 20px 30px 20px;
+            background-color: var(--bg-alt); /* Kembali ke warna mocca muda agar hangat */
+            text-align: center;
+            border-top: 3px dashed var(--border-color); /* Garis batas ala buku diary */
+        }
+
+        .penutup-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .penutup-container p {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .penutup-container h3 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Animasi Detak Jantung */
+        .pulsing-heart {
+            font-size: 3.5rem;
+            margin: 20px 0;
+            animation: pulse 1.5s infinite; /* Berdenyut terus menerus */
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .footer-text {
+            font-size: 0.9rem !important;
+            color: #888 !important; /* Warna abu-abu redup agar tidak mencolok */
+            margin-top: 50px !important;
+            font-weight: normal !important;
+        }
+
+        /* BAGIAN CERITA KITA (TIMELINE) */
+        #cerita {
+            padding: 60px 20px;
+            background-color: var(--bg-color); /* Krem */
+        }
+
+        .timeline-cerita {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Garis putus-putus vertikal di sebelah kiri */
+        .timeline-cerita::before {
+            content: '';
+            position: absolute;
+            left: 20px; /* Posisi garis */
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-image: linear-gradient(var(--text-main) 33%, transparent 0%);
+            background-position: right;
+            background-size: 4px 15px; /* Efek putus-putus seperti jahitan buku */
+            background-repeat: repeat-y;
+            border-radius: 5px;
+            z-index: 1;
+        }
+
+        .cerita-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Ikon bulat di sebelah kiri */
+        .cerita-ikon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--card-bg);
+            border: 3px solid var(--text-main);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(92, 65, 50, 0.2);
+            position: relative;
+            left: 0; /* Menyesuaikan agar pas di tengah garis */
+        }
+
+        /* Kotak teks cerita */
+        .cerita-konten {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border-color);
+            margin-left: 20px;
+            flex-grow: 1;
+            position: relative;
+        }
+
+        /* Segitiga panah kecil ke arah ikon */
+        .cerita-konten::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: -10px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid var(--border-color);
+        }
+        
+        .cerita-konten::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: -7px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid var(--card-bg);
+        }
+
+        .cerita-tanggal {
+            font-weight: 900;
+            font-size: 1.15rem;
+            color: #d1495b; /* Warna merah agak kalem untuk highlight */
+            margin-bottom: 8px;
+            font-family: 'Kalam', cursive, sans-serif;
+        }
+
+        .cerita-teks {
+            color: var(--text-main);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* BAGIAN TEBAK TEMPAT */
+        #tebak-tempat {
+            padding: 60px 20px;
+            background-color: var(--bg-color); /* Kembali ke warna krem */
+            text-align: center;
+        }
+
+        .tebak-card {
+            background: var(--card-bg);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--border-color); /* Garis putus-putus karamel */
+        }
+
+        .tebak-card p {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .pilihan-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-tebak {
+            padding: 12px 20px;
+            border: 2px solid var(--border-color);
+            background-color: transparent;
+            color: var(--text-main);
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .btn-tebak:hover {
+            background-color: var(--bg-alt);
+        }
+
+        /* Gaya saat dia klik jawaban yang salah */
+        .btn-tebak.salah-klik {
+            background-color: #f8f9fa;
+            color: #adb5bd;
+            text-decoration: line-through;
+            border-color: #dee2e6;
+            cursor: not-allowed;
+            transform: scale(0.98);
+        }
+
+        /* Gaya saat dia klik jawaban yang benar */
+        .btn-tebak.benar-klik {
+            background-color: #dcbfa6; /* Cokelat karamel terang */
+            color: var(--text-main);
+            border-color: var(--text-main);
+        }
+
+        #pesan-tebak {
+            margin-top: 20px;
+            font-weight: 900;
+            color: #d1495b; /* Merah kalem */
+            font-size: 1.1rem;
+            animation: fadeInCard 0.5s ease-out;
+        }

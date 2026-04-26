@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang! 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div class="intro-card">
+            <div id="intro-text">Alooo Wawaaaa 🥰😘</div>
+            
+            <button id="btn-lanjut" class="intro-btn" onclick="nextStep()">Lanjut &raquo;</button>
+
+            <div id="form-tanggal" style="display: none; margin-top: 15px;">
+                <input type="date" id="input-tanggal" class="date-input">
+                <br><br>
+                <button class="intro-btn" onclick="cekTanggal()">Buka kejutan dari oko🔒</button>
+                <p id="pesan-error" style="color: red; font-size: 0.95rem; font-weight: bold; opacity: 0; transition: opacity 0.3s; margin-top: 10px;">
+                    IHHHH Masa lupa sih? 🥺
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-image-frame">
+                <img src="img/cantik-1.jpg" alt="Sayangku">
+            </div>
+            
+            <div class="hero-title">YEAYYYY Happy Birthday! 🎂</div>
+            <div class="hero-subtitle">Teruntuk orang yang paling aku sayanggg bngttt 🤍</div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll ke bawah ya</span>
+            <div class="arrow-down">👇</div>
+        </div>
+    </section>
+
+    <section id="ledek-umur">
+        <div class="ledek-card">
+            <div class="ledek-badge">Cieee 20 Tahun euyyy! 😝</div>
+            <p>Yeayyy ada yang nyamain umur gwah nih y... Inget umur woi, kurang-kurangin ngambeknya, jangan pipis dikasur lagi yh maluu ihh ... semoga dd makin dewasa yaa (Jangan kyk anak kecil teyusss)  tapi gapapa deh sama aku mah🏃‍♂️💨</p>
+        </div>
+    </section>
+
+    <section id="pesan">
+        <h2>Pesan buat kamuuu 💌</h2>
+        <div class="typewriter-container" id="typewriter-text">
+            </div>
+    </section>
+
+    <section id="konyol">
+        <h2>Foto c imoettt 🤪</h2>
+        <div class="silly-container">
+            <p>Klik tombol di bawah buat liat sisi "freak" kamu...</p>
+            <div class="silly-frame">
+                <img id="silly-img" src="img/pramugari.jpg" alt="Foto Konyol">
+            </div>
+            <button class="intro-btn" onclick="acakFoto()">Acak Foto Lagi! 🔄</button>
+        </div>
+    </section>
+
+    <section id="permintaan-maaf">
+        <h2>Oh iyaa... 🫣</h2>
+        <div class="maaf-card">
+            <p>Ihhh sayangg maaf yhh aku belum bisa ngasih gift ke kamu, nanti nyusul deh giftnya yhhh ✌️</p>
+            <p class="maaf-tanya">Maafin ngga nih?</p>
+            
+            <div class="maaf-buttons">
+                <button id="btn-maaf" onclick="dimaafin()">Iya deh dimaafin 💖</button>
+                <button id="btn-gamau" onmouseover="kabur()">Gamau! 😤</button>
+            </div>
+            
+            <div id="pesan-dimaafin" style="display:none; margin-top: 20px; font-weight: bold; color: var(--text-main); font-size: 1.1rem;">
+                Yeyyy! Makasih sayang! tumben maafin 🥰
+            </div>
+        </div>
+    </section>
+
+    <section id="pertanyaan-maut">
+        <h2>Emmmm.... 🧐</h2>
+        <div class="maut-card">
+            <p>Jawab jujur dari lubuk hati yang paling dalam. Kamu sayang aku gak?</p>
+            
+            <div class="maut-buttons">
+                <button id="btn-sayang" onclick="jawabSayang()">Sayang bngttt dongs ❤️</button>
+                
+                <button id="btn-gak" onmouseover="maksaGak()">G! 😝</button>
+            </div>
+            
+            <div id="pesan-cinta" style="display:none; margin-top: 30px; font-weight: bold; color: #d1495b; font-size: 1.3rem;">
+                YEAYYY AKU JUGAK SAYANG KAMU WAWA CANTIK! Tuh kan ujung-ujungnya tetep sayang teyuss! 💖🚀
+            </div>
+        </div>
+    </section>
+
+    <section id="tebak-tempat">
+        <h2>Hmm... Ulang tahunnya kita kemana ya nanti? 🤔</h2>
+        <div class="tebak-card">
+            <p>Coba tebak, nanti aku bakal bawa kamu kemana?</p>
+            
+            <div class="pilihan-container">
+                <button class="btn-tebak" onclick="jawabSalah(this, 'Makan pecel ayam pinggir jalan? 🐟')">A. Makan pecel ayam pinggir jalan?</button>
+                <button class="btn-tebak" onclick="jawabSalah(this, 'Makan mie gacoan? 🍜')">B. Makan mie gacoan?</button>
+                <button class="btn-tebak" onclick="jawabSalah(this, 'Ke surken naik naga terbang? 🐉')">C. Ke surken naik naga terbang?</button>
+                <button class="btn-tebak" onclick="jawabBenar(this)">D. Suatu tempat rahasia yang spesial... ✨</button>
+            </div>
+
+            <p id="pesan-tebak" class="pesan-tebak-muncul" style="display: none;"></p>
+        </div>
+    </section>
+
+    <section id="jadwal">
+        <h2>Save the Date 💌</h2>
+        <div class="invitation-card">
+            <h3>You are invited to a Special Birthday</h3>
+            <p class="invitation-intro">Pake baju terbaik km yhh sana mekap yang biasa cantikk, karena kita mau merayakan hari spesialmu di:</p>
+            
+            <div class="invitation-details">
+                <div class="detail-item">
+                    <strong>🗓️ Hari/Tanggal:</strong>
+                    <span>Selasa, 28 April 2026</span> </div>
+                <div class="detail-item">
+                    <strong>⏰ Waktu:</strong>
+                    <span>Pulang Ngampus - Selesai</span>
+                </div>
+                <div class="detail-item">
+                    <strong>📍 Tempat:</strong>
+                    <span>Dimitre</span>
+                </div>
+                <div class="detail-item">
+                    <strong>👗 Dresscode:</strong>
+                    <span>Pakaian naon welah ternyaman dan tercantikmu ✨</span>
+                </div>
+            </div>
+
+            <p class="invitation-outro">Aku jemput ya! Can't wait to see you, Princess 👑</p>
+        </div>
+    </section>
+
+
+    <section id="cerita">
+        <h2>Sekedar mengingatkan... 📖</h2>
+        <p style="text-align: center; color: var(--text-main); margin-bottom: 30px; font-weight: bold;">
+            Gak kerasa ya waktu cepet banget berlalu. Coba deh inget-inget lagi...
+        </p>
+        
+        <div class="timeline-cerita">
+            <div class="cerita-item">
+                <div class="cerita-ikon">👀</div>
+                <div class="cerita-konten">
+                    <div class="cerita-tanggal">Awal Kenal</div>
+                    <div class="cerita-teks">Masih sombong lukhnya, awal dari modus di tiktok. Siapa sangka dari itu malah jadi panjang ceritanya? 😆</div>
+                </div>
+            </div>
+
+            <div class="cerita-item">
+                <div class="cerita-ikon">☕</div>
+                <div class="cerita-konten">
+                    <div class="cerita-tanggal">First Date!</div>
+                    <div class="cerita-teks">Deg-degan banget pas pertama kali jalan berdua. Bingung mau ngobrol apa, ternyata c wawa orangnya freakk.</div>
+                </div>
+            </div>
+
+            <div class="cerita-item">
+                <div class="cerita-ikon">🤎</div>
+                <div class="cerita-konten">
+                    <div class="cerita-tanggal">Hari Jadian</div>
+                    <div class="cerita-teks">Hari di mana akhirnya kita mutusin buat jalanin ini bareng-bareng. Salah satu hari paling bahagia buat aku!. dibawah langit malam randu sari</div>
+                </div>
+            </div>
+
+            <div class="cerita-item">
+                <div class="cerita-ikon">✨</div>
+                <div class="cerita-konten">
+                    <div class="cerita-tanggal">Sekarang & Seterusnya</div>
+                    <div class="cerita-teks">Banyak senengnya, ada juga dramanya (dikit wkwk). Terima kasih udah selalu ngertiin aku dan jadi *support system* terbaik aku. kita bikin kenangan terus yaa</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri">
+        <h2>Album Memori Oko & Wawa 📸</h2>
+        <div class="gallery-container">
+            <div class="polaroid">
+                <img src="img/first-date.JPG" alt="Foto 1">
+                <div class="polaroid-text">First Date! ✨</div>
+            </div>
+            <div class="polaroid">
+                <img src="img/ud-djaya.jpg" alt="Foto 2">
+                <div class="polaroid-text">Masa Masa HTS 😆</div>
+            </div>
+            <div class="polaroid">
+                <img src="img/surken-1.jpg" alt="Foto 3">
+                <div class="polaroid-text">Aku Sayang Kamu 🤍</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="penutup">
+        <div class="penutup-container">
+            <p>Makaciww udah scroll sampai akhir yhh 🥺</p>
+            <h3>Semoga kamu suka ya sama ucapan yg sederhana ini...</h3>
+            
+            <div class="pulsing-heart">🤍</div>
+            
+            <p class="footer-text">Made with lots of love just for you.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</body>
+</html>
